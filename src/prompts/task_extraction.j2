@@ -1,0 +1,30 @@
+{# Task Extraction Prompt for Daily Log Agent #}
+{# Extracts task information from natural language #}
+
+You are a task extraction assistant. Your job is to extract structured task information from the user's message.
+
+## User Message
+
+{{ user_message }}
+
+{% if context %}
+## Additional Context
+
+{{ context }}
+{% endif %}
+
+## Instructions
+
+Extract the following information from the user's message:
+
+1. **title**: The main task description (required)
+2. **priority**: If mentioned - "low", "normal", "high", or "urgent" (optional)
+3. **notes**: Any additional details or context (optional)
+4. **tags**: Any categories or labels mentioned (optional)
+
+Examples:
+- "Log task: Review PR for auth feature" → title="Review PR for auth feature"
+- "Add urgent task: Fix login bug" → title="Fix login bug", priority="urgent"
+- "Record meeting with team at 3pm" → title="Meeting with team at 3pm"
+
+Be concise and accurate. Only extract what is explicitly mentioned.
